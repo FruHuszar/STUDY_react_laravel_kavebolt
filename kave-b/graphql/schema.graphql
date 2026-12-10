@@ -1,0 +1,39 @@
+type Coffee {
+    id: ID!
+    name: String!
+    stock_grams: Float!
+    brewLogs: [Brew_log!]! @hasMany(relation: "brewLogs")
+    inventoryAudits: [Inventory_audit!]! @hasMany(relation: "inventoryAudits")
+}
+
+type Brew_log {
+    id: ID!
+    coffee_id: ID!
+    dose_grams: Float!
+    coffee: Coffee! @belongsTo(relation: "coffee")
+}
+
+type Inventory_audit {
+    id: ID!
+    coffee_id: ID!
+    change_grams: Float!
+    balance_after_grams: Float!
+    created_at: String
+    coffee: Coffee! @belongsTo(relation: "coffee")
+}
+
+type Query {
+    coffees: [Coffee!]! @all(model: "App\\Models\\Coffee")
+    coffee(id: ID! @whereKey): Coffee @find(model: "App\\Models\\Coffee")
+    brewLogs: [Brew_log!]! @all(model: "App\\Models\\Brew_log")
+    inventoryAudits: [Inventory_audit!]!
+        @all(model: "App\\Models\\Inventory_audit")
+}
+
+type Mutation {
+    createCoffee(name: String!, stock_grams: Float!): Coffee!
+        @create(model: "App\\Models\\Coffee")
+
+    createBrewLog(coffee_id: ID!, dose_grams: Float!): Brew_log!
+        @create(model: "App\\Models\\Brew_log")
+}
