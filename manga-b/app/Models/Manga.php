@@ -20,7 +20,7 @@ class Manga extends Model
     /** @use HasFactory<\Database\Factories\MangaFactory> */
     use HasFactory;
 
-    public function genres(): BelongsTo 
+    public function genre(): BelongsTo 
     {
         return $this->belongsTo(Genre::class);
     }

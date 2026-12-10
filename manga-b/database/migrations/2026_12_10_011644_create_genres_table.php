@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('genres', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->unsignedInteger('to_read_count');
-            $table->unsignedInteger('read_count');
+            $table->unsignedInteger('to_read_count')->default(0);
+            $table->unsignedInteger('read_count')->default(0);
             $table->timestamps();
         });
     }

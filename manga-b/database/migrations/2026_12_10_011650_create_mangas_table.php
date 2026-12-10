@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('author');
             $table->string('image_url')->nullable();
-            $table->boolean('is_read');
-            $table->boolean('is_favorite');
+            $table->boolean('is_read')->default(false);
+            $table->boolean('is_favorite')->default(false);
             $table->unsignedTinyInteger('rating')->nullable();
         });
     }
