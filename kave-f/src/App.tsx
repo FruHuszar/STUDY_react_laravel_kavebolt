@@ -1,5 +1,6 @@
 import { CoffeeProvider } from "./contexts/CoffeeContext";
 import { CoffeeList } from "./components/CoffeeList";
+import { InventoryAuditList } from "./components/InventoryAuditList";
 
 export function App() {
   return (
@@ -9,6 +10,7 @@ export function App() {
       >
         <h1>Kávékészlet</h1>
         <CoffeeList />
+        <InventoryAuditList />
       </main>
     </CoffeeProvider>
   );
